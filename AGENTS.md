@@ -26,7 +26,7 @@ separately authorized work.
 
 ## Validation
 
-Preserve the frozen dependency graph and seven-day release hold. Relevant CI uses
+Preserve the frozen dependency graph and 24-hour release hold. Relevant CI uses
 Python 3.11 and 3.14, Ruff, pytest, the full locked dependency audit, offline CLI
 and import checks, and `uv build`. Keep validation outputs outside the checkout
 and omit local dotenv, credentials, private datasets and run outputs from test
