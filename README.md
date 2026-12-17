@@ -6,24 +6,21 @@
   <!-- repo-tagline:end -->
 </p>
 
-llmstyler builds speaking-style fine-tuning datasets. It compiles reusable
-style packs, rewrites selected assistant responses through AgentBridge, and
-generates Runbook training configs for Unsloth QLoRA.
+llmstyler turns a voice guide and sample conversations into a fine-tuning dataset. Preview the instructions locally before using AgentBridge to rewrite assistant responses or generating a Runbook configuration for Unsloth QLoRA.
 
 ## Quickstart
 
-From the checkout, with Python 3.11 or newer and uv:
+From the checkout root, use Python 3.11 or newer and uv.
 
 ```bash
 uv sync --config-file uv.toml --frozen --all-extras
 uv run --frozen llmstyler preview --style styles/warm-direct.yaml --compile-only
 ```
 
-This prints the compiled conversation without making a model call. Edit a pack
-to change its style instructions or examples.
+The preview prints the compiled conversation without calling a model. Edit an example in `styles/warm-direct.yaml` and rerun the preview to see what changed.
 
 See the [workflow guide](https://github.com/tsilva/llmstyler/blob/main/docs/guide.md)
-for live previews, AgentBridge configuration, dataset generation, and training.
+for live previews, AgentBridge configuration, dataset generation and training configuration. Remote training is paused.
 The [Studio experiment](https://github.com/tsilva/llmstyler/blob/main/docs/studio-experiment.md)
 documents the optional Unsloth Studio path.
 
