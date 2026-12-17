@@ -72,14 +72,16 @@ llmstyler estimate configs/pipelines/my-style.yaml
 llmstyler run configs/pipelines/my-style.yaml
 ```
 
-`llmstyler run` is local-first: it builds the base mix, restyles rows, and
-generates Runbook training files without publishing. Remote training expects the
-restyled dataset to be available on Hugging Face, so launch publishing and remote
-training explicitly:
+The default `llmstyler run` prepares the base mix, restyled rows and Runbook
+training files locally. Remote training is paused. The Modal copies of
+`huggingface-secret` and `wandb-secret` have been retired. The names in older
+recipes are historical references. Do not recreate them by hand.
 
-```bash
-llmstyler run configs/pipelines/my-style.yaml --publish
-```
+Use `runstep --no-run` to generate training files without a launch. Keep
+`--publish` and remote execution disabled until an approved Infisical
+delivery workflow can supply the required Hugging Face credential and,
+when enabled, the W&B credential. Verify each binding with a read-only
+check before resuming training. Keep credentials out of generated files.
 
 Inspect generated artifacts and cached pipeline state:
 
@@ -124,14 +126,9 @@ llmstyler restyle configs/styles/trump_public_speaking.yaml --estimate-only
 llmstyler restyle configs/styles/trump_public_speaking.yaml
 
 llmstyler run configs/pipelines/trump.yaml
-llmstyler run configs/pipelines/trump.yaml --publish training.num_epochs=1
 
-llmstyler train-style configs/pipelines/trump.yaml
-llmstyler train-style configs/pipelines/trump.yaml training.num_epochs=1
 llmstyler train-style configs/pipelines/trump.yaml --dry-run training.num_epochs=1
-llmstyler train-style configs/pipelines/trump.yaml --force
 
-llmstyler runstep configs/train/qwen25_3b_trump.yaml
 llmstyler runstep configs/train/qwen25_3b_trump.yaml --no-run
 ```
 
@@ -143,9 +140,8 @@ llmstyler runstep configs/train/qwen25_3b_trump.yaml --no-run
   Use a version supporting `datamixxer show --json` (artifact schema version 1).
 - Example configs live under `configs/pipelines/`, `configs/base_mixes/`,
   `configs/styles/`, and `configs/train/`.
-- `llmstyler new` writes full pipeline YAML from a compact set of flags. The
-  generated config keeps dataset publishing disabled by default; pass
-  `llmstyler run ... --publish` when you want Hub uploads and remote training.
+- `llmstyler new` writes full pipeline YAML from a compact set of flags. Keep the
+  default local workflow while remote training is paused.
 - `AGENTBRIDGE_API_KEY` is optional gateway authentication. Estimates make no LLM
   calls; `doctor` checks gateway readiness. Upstream keys stay in AgentBridge.
 - `llmstyler train-style` composes a full pipeline config with OmegaConf, so any
@@ -168,8 +164,6 @@ llmstyler runstep configs/train/qwen25_3b_trump.yaml --no-run
   config. Use `--no-run` to generate files without launching remote training.
 - The `runbook` CLI must be installed before launching a runstep. Install it
   from `https://github.com/tsilva/runbook`.
-- Remote training expects Modal/Runbook secrets named `huggingface-secret` and
-  optionally `wandb-secret`.
 - Generated local artifacts are ignored by git: `datasets/`, `runs/`, and
   `outputs/`.
 - Published artifact names should be immutable and versioned, such as
